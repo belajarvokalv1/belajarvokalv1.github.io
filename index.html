@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Belajar & Bermain Huruf Vokal</title>
+    <!-- Tailwind CSS untuk Styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Fredoka One -->
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Fredoka', sans-serif;
+            background-color: #f0f9ff;
+            user-select: none;
+            /* Mencegah seleksi teks */
+            -webkit-tap-highlight-color: transparent;
+            overflow: hidden;
+            /* Mencegah scroll yang tidak perlu agar terasa seperti aplikasi native */
+            touch-action: manipulation;
+        }
+
+        /* Animasi Kustom */
+        .bounce-in {
+            animation: bounceIn 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        }
+
+        @keyframes bounceIn {
+            0% {
+                transform: scale(0.3);
+                opacity: 0;
+            }
+
+            50% {
+                transform: scale(1.05);
+                opacity: 1;
+            }
+
+            100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        .float-anim {
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(0px);
+            }
+
+            50% {
+                transform: translateY(-15px);
+            }
+
+            100% {
+                transform: translateY(0px);
+            }
+        }
+
+        .shake-anim {
+            animation: shake 0.5s cubic-bezier(.36, .07, .19, .97) both;
+        }
+
+        @keyframes shake {
+
+            10%,
+            90% {
+                transform: translate3d(-2px, 0, 0) rotate(-2deg);
+            }
+
+            20%,
+            80% {
+                transform: translate3d(4px, 0, 0) rotate(2deg);
+            }
+
+            30%,
+            50%,
+            70% {
+                transform: translate3d(-8px, 0, 0) rotate(-4deg);
+            }
+
+            40%,
+            60% {
+                transform: translate3d(8px, 0, 0) rotate(4deg);
+            }
+        }
+
+        .pulse-anim {
+            animation: pulse 1s infinite;
+        }
+
+        @keyframes pulse {
+            0% {
+                box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.7);
+            }
+
+            70% {
+                box-shadow: 0 0 0 20px rgba(74, 222, 128, 0);
+            }
+
+            100% {
+                box-shadow: 0 0 0 0 rgba(74, 222, 128, 0);
+            }
+        }
+
+        /* Styling Tombol 3D */
+        .btn-3d {
+            transition: transform 0.1s, box-shadow 0.1s;
+        }
+
+        .btn-3d:active {
+            transform: translateY(8px) !important;
+            box-shadow: 0 0px 0 rgba(0, 0, 0, 0.2) !important;
+        }
+    </style>
+</head>
+
+<body class="w-full h-screen text-slate-800 relative">
+
+    <!-- ==================== HALAMAN BERANDA ==================== -->
+    <div id="screen-home"
+        class="absolute inset-0 bg-gradient-to-b from-sky-100 to-sky-50 flex flex-col items-center justify-center p-6 sm:p-12 z-20 w-full h-full">
+        <div class="text-center float-anim mb-8 md:mb-12">
+            <div class="text-8xl md:text-9xl mb-4">🎈</div>
+            <h1 class="text-5xl md:text-7xl lg:text-8xl font-bold text-sky-600 mb-4 leading-tight">Aplikasi
+                Huruf<br>Vokal</h1>
+            <p
+                class="text-xl md:text-3xl text-sky-800/70 font-semibold bg-sky-200/50 py-2 px-6 rounded-full inline-block">
+                Ceria & Interaktif</p>
+        </div>
+
+        <div class="w-full max-w-4xl mx-auto flex flex-col sm:flex-row items-center justify-center gap-6 md:gap-10">
+            <!-- Tombol Belajar -->
+            <button onclick="startApp('learn')"
+                class="btn-3d bg-green-400 hover:bg-green-500 shadow-[0_8px_0_rgb(34,197,94)] active:shadow-[0_0px_0_rgb(34,197,94)] text-white text-3xl md:text-5xl font-bold py-6 px-10 rounded-[2.5rem] w-full sm:w-1/2 flex flex-col items-center justify-center gap-2">
+                <span>Belajar</span>
+                <span class="text-5xl md:text-6xl">📖</span>
+            </button>
+            <!-- Tombol Bermain -->
+            <button onclick="startApp('play')"
+                class="btn-3d bg-amber-400 hover:bg-amber-500 shadow-[0_8px_0_rgb(217,119,6)] active:shadow-[0_0px_0_rgb(217,119,6)] text-white text-3xl md:text-5xl font-bold py-6 px-10 rounded-[2.5rem] w-full sm:w-1/2 flex flex-col items-center justify-center gap-2">
+                <span>Bermain</span>
+                <span class="text-5xl md:text-6xl">🎮</span>
+            </button>
+        </div>
+        <p class="text-base md:text-xl text-slate-400 mt-10 md:mt-16 text-center px-4">Pastikan volume suara perangkat
+            Anda menyala penuh 🔊</p>
+    </div>
+
+    <!-- ==================== HALAMAN MENU / GRID HURUF ==================== -->
+    <div id="screen-grid"
+        class="absolute inset-0 bg-slate-50 flex flex-col p-4 sm:p-8 md:p-12 z-10 hidden w-full h-full overflow-y-auto">
+        <div class="flex items-center justify-between mb-6 md:mb-10 pt-2 w-full max-w-7xl mx-auto">
+            <button onclick="navigate('home')"
+                class="btn-3d bg-white shadow-[0_6px_0_rgb(203,213,225)] text-slate-600 p-4 rounded-2xl md:rounded-[2rem]">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 md:h-12 md:w-12" fill="none" viewBox="0 0 24 24"
+                    stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="4"
+                        d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+                </svg>
+            </button>
+            <h2 id="grid-title" class="text-3xl md:text-5xl font-bold text-slate-700 text-center flex-grow px-4">Pilih
+                Huruf</h2>
+            <!-- Tombol Ulangi Suara (Hanya muncul di mode Bermain) -->
+            <button id="btn-repeat-audio" onclick="repeatQuestion()"
+                class="btn-3d bg-sky-400 shadow-[0_6px_0_rgb(56,189,248)] text-white p-4 rounded-2xl md:rounded-[2rem] hidden pulse-anim">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 md:h-12 md:w-12" fill="none" viewBox="0 0 24 24"
+                    stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3"
+                        d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" />
+                </svg>
+            </button>
+            <div id="spacer-grid" class="w-16 md:w-20"></div> <!-- Spacer jika tombol ulangi tersembunyi -->
+        </div>
+
+        <!-- Grid Responsif: 2 kolom di HP, 3 di Tablet, 5 di Laptop -->
+        <div class="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-5 gap-4 md:gap-8 w-full max-w-7xl mx-auto flex-grow content-center"
+            id="vowel-grid">
+            <!-- Tombol-tombol huruf akan di-generate oleh JavaScript -->
+        </div>
+    </div>
+
+    <!-- ==================== HALAMAN DETAIL HURUF (Hanya Mode Belajar) ==================== -->
+    <div id="screen-detail"
+        class="absolute inset-0 bg-white flex flex-col p-6 sm:p-12 z-30 hidden transition-colors duration-500 w-full h-full">
+        <div class="flex items-center justify-between mb-4 pt-4 w-full max-w-5xl mx-auto">
+            <button onclick="navigate('grid')"
+                class="btn-3d bg-white/60 shadow-[0_6px_0_rgba(0,0,0,0.1)] backdrop-blur-md text-slate-800 p-4 rounded-3xl">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-10 w-10 md:h-14 md:w-14" fill="none"
+                    viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="4"
+                        d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+                </svg>
+            </button>
+            <button onclick="playDetailAudio()"
+                class="btn-3d bg-white/60 shadow-[0_6px_0_rgba(0,0,0,0.1)] backdrop-blur-md text-slate-800 p-4 rounded-3xl">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-10 w-10 md:h-14 md:w-14" fill="none"
+                    viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3"
+                        d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" />
+                </svg>
+            </button>
+        </div>
+
+        <div
+            class="flex-grow flex flex-col md:flex-row items-center justify-center text-center gap-8 md:gap-16 w-full max-w-5xl mx-auto">
+            <!-- Kartu Huruf -->
+            <div class="bg-white rounded-[4rem] md:rounded-[5rem] p-10 md:p-16 shadow-2xl w-full md:w-1/2 border-8 border-white/50 bounce-in flex items-center justify-center"
+                id="detail-card">
+                <h1 class="text-[10rem] md:text-[14rem] font-bold leading-none mb-0" id="detail-letter">A a</h1>
+            </div>
+
+            <!-- Ilustrasi Kata -->
+            <div class="float-anim cursor-pointer w-full md:w-1/2 flex flex-col items-center"
+                onclick="playDetailAudio()">
+                <div class="text-[10rem] md:text-[14rem] drop-shadow-2xl mb-6" id="detail-emoji">🍎</div>
+                <h2 class="text-6xl md:text-8xl font-bold bg-white/90 px-12 py-4 rounded-full shadow-lg text-slate-800"
+                    id="detail-word">Apel</h2>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Data Pembelajaran Huruf Vokal
+        const vowelsData = [
+            { id: 'a', letter: 'A', lower: 'a', word: 'Apel', emoji: '🍎', color: 'bg-red-500', shadow: 'shadow-[0_10px_0_rgb(220,38,38)]', detailBg: 'bg-red-200' },
+            { id: 'i', letter: 'I', lower: 'i', word: 'Ikan', emoji: '🐟', color: 'bg-blue-500', shadow: 'shadow-[0_10px_0_rgb(37,99,235)]', detailBg: 'bg-blue-200' },
+            { id: 'u', letter: 'U', lower: 'u', word: 'Ulat', emoji: '🐛', color: 'bg-green-500', shadow: 'shadow-[0_10px_0_rgb(22,163,74)]', detailBg: 'bg-green-200' },
+            { id: 'e', letter: 'E', lower: 'e', word: 'Ember', emoji: '🪣', color: 'bg-yellow-400', shadow: 'shadow-[0_10px_0_rgb(202,138,4)]', detailBg: 'bg-yellow-200' },
+            { id: 'o', letter: 'O', lower: 'o', word: 'Obat', emoji: '💊', color: 'bg-purple-500', shadow: 'shadow-[0_10px_0_rgb(147,51,234)]', detailBg: 'bg-purple-200' }
+        ];
+
+        let appMode = 'learn'; // 'learn' atau 'play'
+        let currentVowel = null;
+        let targetQuestion = null;
+        let isSpeaking = false;
+
+        // Persiapan Sistem Suara (Web Speech API)
+        let idVoices = [];
+        function loadVoices() {
+            const voices = window.speechSynthesis.getVoices();
+            // Cari suara Bahasa Indonesia
+            idVoices = voices.filter(v => v.lang.includes('id') || v.lang.includes('ID'));
+        }
+        if (speechSynthesis.onvoiceschanged !== undefined) {
+            speechSynthesis.onvoiceschanged = loadVoices;
+        }
+
+        // Fungsi khusus untuk berbicara dengan intonasi tegas
+        function speak(text, rate = 0.85, pitch = 1.1, callback = null) {
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel(); // Hentikan yang sedang berjalan
+
+                const utterance = new SpeechSynthesisUtterance(text);
+                utterance.lang = 'id-ID';
+                utterance.rate = rate;
+                utterance.pitch = pitch;
+
+                // Prioritaskan suara perempuan jika tersedia (biasanya yang bernama 'Google Bahasa Indonesia')
+                if (idVoices.length > 0) {
+                    const femaleVoice = idVoices.find(v => v.name.toLowerCase().includes('perempuan') || v.name.toLowerCase().includes('female'));
+                    utterance.voice = femaleVoice || idVoices[0];
+                }
+
+                utterance.onstart = () => { isSpeaking = true; };
+                utterance.onend = () => {
+                    isSpeaking = false;
+                    if (callback) callback();
+                };
+                utterance.onerror = () => { isSpeaking = false; };
+
+                window.speechSynthesis.speak(utterance);
+            }
+        }
+
+        // Memulai Aplikasi berdasarkan mode
+        function startApp(mode) {
+            appMode = mode;
+            const gridTitle = document.getElementById('grid-title');
+            const btnRepeat = document.getElementById('btn-repeat-audio');
+            const spacer = document.getElementById('spacer-grid');
+
+            if (mode === 'learn') {
+                gridTitle.innerText = "Pilih Huruf untuk Belajar";
+                btnRepeat.classList.add('hidden');
+                spacer.classList.remove('hidden');
+                renderGrid();
+                navigate('grid');
+                speak("Mari belajar huruf vokal. Pilih huruf yang kamu suka!");
+            } else if (mode === 'play') {
+                gridTitle.innerText = "Dengarkan & Temukan!";
+                btnRepeat.classList.remove('hidden');
+                spacer.classList.add('hidden');
+                renderGrid();
+                navigate('grid');
+
+                // Instruksi awal bermain
+                speak("Ayo kita bermain tebak huruf! Dengarkan baik-baik, lalu tekan huruf yang benar.", 0.85, 1.2, () => {
+                    generateQuestion();
+                });
+            }
+        }
+
+        // Menggambar Grid Tombol Huruf
+        function renderGrid() {
+            const grid = document.getElementById('vowel-grid');
+            grid.innerHTML = '';
+
+            vowelsData.forEach((vowel, index) => {
+                const btn = document.createElement('button');
+                btn.id = `btn-${vowel.id}`;
+
+                // Di layar kecil (HP), tombol terakhir (O) mengambil 2 kolom agar rapi di tengah.
+                // Di layar besar, tidak ada col-span tambahan karena menggunakan 3 atau 5 kolom.
+                const colSpanClass = index === 4 ? 'col-span-2 md:col-span-1 xl:col-span-1' : '';
+
+                btn.className = `btn-3d ${vowel.color} ${vowel.shadow} text-white rounded-[2.5rem] md:rounded-[3.5rem] p-6 md:p-12 flex flex-col items-center justify-center gap-3 md:gap-6 ${colSpanClass} transition-transform`;
+
+                btn.onclick = () => handleVowelClick(vowel, btn);
+
+                btn.innerHTML = `
+                    <span class="text-7xl md:text-8xl xl:text-9xl font-bold">${vowel.letter}</span>
+                    <span class="text-4xl md:text-5xl xl:text-6xl bg-white/30 rounded-full w-16 h-16 md:w-24 md:h-24 xl:w-28 xl:h-28 flex items-center justify-center">${vowel.lower}</span>
+                `;
+                grid.appendChild(btn);
+            });
+        }
+
+        // Logika saat tombol huruf diklik
+        function handleVowelClick(vowel, btnElement) {
+            if (isSpeaking && appMode === 'play') return; // Jangan izinkan klik saat suara pertanyaan sedang diputar (opsional)
+
+            if (appMode === 'learn') {
+                openDetail(vowel);
+            } else if (appMode === 'play') {
+                checkAnswer(vowel, btnElement);
+            }
+        }
+
+        // --- FUNGSI MODE BERMAIN (KUIS) ---
+        function generateQuestion() {
+            // Pilih huruf acak
+            const randomIndex = Math.floor(Math.random() * vowelsData.length);
+            targetQuestion = vowelsData[randomIndex];
+
+            // Berikan jeda sebentar sebelum bertanya
+            setTimeout(() => {
+                repeatQuestion();
+            }, 500);
+        }
+
+        function repeatQuestion() {
+            if (targetQuestion) {
+                // Suara pertanyaan dengan intonasi bertanya (pitch sedikit dinaikkan di akhir - simulasi)
+                speak(`Mana huruf... ${targetQuestion.letter}?`, 0.8, 1.15);
+            }
+        }
+
+        function checkAnswer(selectedVowel, btnElement) {
+            if (!targetQuestion) return;
+
+            if (selectedVowel.id === targetQuestion.id) {
+                // JAWABAN BENAR
+                btnElement.classList.add('bounce-in'); // Animasi loncat kegirangan
+
+                // Suara pujian tegas dan ceria
+                const pujian = ["Wah, jawabanmu benar! Hebat!", "Luar biasa! Itu huruf yang tepat.", "Pintar sekali! Betul itu huruf " + selectedVowel.letter];
+                const randomPujian = pujian[Math.floor(Math.random() * pujian.length)];
+
+                speak(randomPujian, 0.9, 1.3, () => {
+                    // Setelah selesai ngomong, buat soal baru
+                    setTimeout(generateQuestion, 500);
+                });
+
+                // Hapus class animasi setelah selesai agar bisa diputar lagi nanti
+                setTimeout(() => btnElement.classList.remove('bounce-in'), 1000);
+
+            } else {
+                // JAWABAN SALAH
+                btnElement.classList.add('shake-anim'); // Animasi geleng-geleng/gemetar
+                btnElement.classList.add('opacity-50'); // Meredupkan tombol yang salah
+
+                // Suara teguran lembut namun tegas
+                const teguran = ["Tetot! Kurang tepat.", "Bukan yang itu sayang.", "Coba perhatikan lagi."];
+                const randomTeguran = teguran[Math.floor(Math.random() * teguran.length)];
+
+                speak(`${randomTeguran} Ayo temukan huruf ${targetQuestion.letter}.`, 0.85, 1.0);
+
+                setTimeout(() => {
+                    btnElement.classList.remove('shake-anim');
+                    setTimeout(() => btnElement.classList.remove('opacity-50'), 1500); // Kembalikan terang setelah beberapa detik
+                }, 500);
+            }
+        }
+
+        // --- FUNGSI MODE BELAJAR ---
+        function openDetail(vowel) {
+            currentVowel = vowel;
+
+            document.getElementById('detail-letter').innerText = `${vowel.letter} ${vowel.lower}`;
+
+            // Pastikan menggunakan warna yang sesuai
+            const textColorClass = vowel.color.replace('bg-', 'text-');
+            document.getElementById('detail-letter').className = `text-[10rem] md:text-[14rem] font-bold leading-none mb-0 ${textColorClass}`;
+
+            document.getElementById('detail-emoji').innerText = vowel.emoji;
+            document.getElementById('detail-word').innerText = vowel.word;
+
+            const detailScreen = document.getElementById('screen-detail');
+            detailScreen.className = `absolute inset-0 flex flex-col p-6 sm:p-12 z-30 transition-colors duration-500 w-full h-full ${vowel.detailBg}`;
+
+            navigate('detail');
+            setTimeout(playDetailAudio, 500);
+        }
+
+        function playDetailAudio() {
+            if (currentVowel) {
+                // Pengejaan Lambat: A...... Apel
+                speak(`${currentVowel.letter}....... ${currentVowel.word}`, 0.75, 1.1);
+
+                const emoji = document.getElementById('detail-emoji');
+                emoji.classList.remove('bounce-in');
+                void emoji.offsetWidth; // Trigger reflow
+                emoji.classList.add('bounce-in');
+            }
+        }
+
+        // --- SISTEM NAVIGASI ---
+        function navigate(screenId) {
+            document.getElementById('screen-home').classList.add('hidden');
+            document.getElementById('screen-grid').classList.add('hidden');
+            document.getElementById('screen-detail').classList.add('hidden');
+
+            const screen = document.getElementById(`screen-${screenId}`);
+            screen.classList.remove('hidden');
+
+            screen.classList.remove('bounce-in');
+            void screen.offsetWidth;
+            screen.classList.add('bounce-in');
+
+            // Jika kembali ke home, stop audio & reset state
+            if (screenId === 'home') {
+                window.speechSynthesis.cancel();
+                targetQuestion = null;
+            }
+        }
+
+        // Memuat voice segera setelah siap
+        window.onload = () => {
+            loadVoices();
+        };
+    </script>
+</body>
+
+</html>
